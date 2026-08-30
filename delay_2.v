@@ -1,0 +1,21 @@
+`timescale 1ns / 1ps
+
+
+module delay_2(
+    input clk, rst,
+    input [7:0] in,
+    output reg [7:0] out
+    );
+    
+    reg [7:0] wait1;
+    
+    always @(posedge clk) begin
+        if (rst) begin
+            out <= 8'd0;
+            wait1<=8'd0;
+        end else begin
+            wait1<= in;
+            out<=wait1;
+        end
+    end
+endmodule
